@@ -117,6 +117,7 @@ fun consoleRoutine() {
                 ConsoleCommandSource.executeCommand(command) {
                     requiresCommandPrefix = false
                     bypassCooldown = true
+                    bypassPermission = true
                 }
             }
         }

@@ -85,5 +85,5 @@ object DatabaseManager {
 }
 
 suspend inline fun <R> mainTransaction(noinline block: JdbcTransaction.() -> R) = DatabaseManager.withMainDatabaseLock {
-    transaction(DatabaseManager.mainDatabase, block)
+    transaction(DatabaseManager.mainDatabase, statement = block)
 }

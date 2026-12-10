@@ -1,10 +1,9 @@
 package NoMathExpectation.NMEBoot.util
 
 import io.ktor.utils.io.*
-import io.ktor.utils.io.core.*
+import kotlinx.io.readByteArray
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
@@ -12,7 +11,7 @@ sealed interface ExchangeEvent
 
 suspend fun ByteReadChannel.readExchangeEvent(): ExchangeEvent {
     val len = readInt()
-    val text = readPacket(len).readBytes().decodeToString()
+    val text = readPacket(len).readByteArray().decodeToString()
     val message = Json.decodeFromString<ExchangeEvent>(text)
     return message
 }

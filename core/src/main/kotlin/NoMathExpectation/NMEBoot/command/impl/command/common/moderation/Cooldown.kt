@@ -1,4 +1,4 @@
-package NoMathExpectation.NMEBoot.command.impl.command.admin
+package NoMathExpectation.NMEBoot.command.impl.command.common.moderation
 
 import NoMathExpectation.NMEBoot.command.impl.AnyExecuteContext
 import NoMathExpectation.NMEBoot.command.impl.source.requiresBotModerator

@@ -15,8 +15,10 @@ data class ExecuteContext<E, T, R>(
     val originalMessage: MessageContent? = null,
     val requiresCommandPrefix: Boolean = true,
     val bypassCooldown: Boolean = false,
+    val bypassPermission: Boolean = false,
 ) : PermissionAware, SendSupport by recipient, ReplySupport by recipient {
-    override suspend fun hasPermission(permission: String) = executor.hasPermission(permission)
+    override suspend fun hasPermission(permission: String) =
+        if (bypassPermission) true else executor.hasPermission(permission)
 
     override suspend fun setPermission(permission: String, value: Boolean?) = target.setPermission(permission, value)
 
@@ -28,6 +30,7 @@ data class ExecuteContext<E, T, R>(
         var originalMessage: MessageContent? = null
         var requiresCommandPrefix: Boolean = true
         var bypassCooldown: Boolean = false
+        var bypassPermission: Boolean = false
 
         fun build(): ExecuteContext<E, T, R> = ExecuteContext(
             executor,
@@ -36,6 +39,7 @@ data class ExecuteContext<E, T, R>(
             originalMessage,
             requiresCommandPrefix,
             bypassCooldown,
+            bypassPermission,
         )
     }
 }

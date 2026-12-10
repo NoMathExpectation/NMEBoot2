@@ -1,7 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.2.20"
-    kotlin("plugin.serialization") version "2.2.20"
-    id("com.google.devtools.ksp") version "2.2.10-2.0.2"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.koin.compiler)
     application
 }
 
@@ -15,78 +15,68 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0-RC")
+    testImplementation(libs.kotlinx.coroutines.test)
 
     // datetime
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
+    implementation(libs.kotlinx.datetime)
 
     // reflect
     implementation(kotlin("reflect"))
 
     // logging
-    implementation("io.github.oshai:kotlin-logging:7.0.0")
-    val log4jVersion = "2.25.3"
-    runtimeOnly("org.apache.logging.log4j:log4j-api:$log4jVersion")
-    runtimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
-    runtimeOnly("org.apache.logging.log4j:log4j-slf4j2-impl:$log4jVersion")
-    val slf4jVersion = "2.0.13"
-    runtimeOnly("org.slf4j:slf4j-api:$slf4jVersion")
+    implementation(libs.kotlin.logging)
+    runtimeOnly(libs.log4j.api)
+    runtimeOnly(libs.log4j.core)
+    runtimeOnly(libs.log4j.slf4j2.impl)
+    runtimeOnly(libs.slf4j.api)
 
     // brigadier
-    implementation("com.mojang:brigadier:1.0.18")
+    implementation(libs.brigadier)
 
     // serialization
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0")
+    implementation(libs.kotlinx.serialization.json)
 
     // KStore
-    val kStoreVersion = "0.9.1"
-    implementation("io.github.xxfast:kstore:$kStoreVersion")
-    implementation("io.github.xxfast:kstore-file:$kStoreVersion")
+    implementation(libs.kstore.core)
+    implementation(libs.kstore.file)
 
     // ktor
-    val ktorVersion = "2.3.13"
-    implementation("io.ktor:ktor-client-core:$ktorVersion")
-    implementation("io.ktor:ktor-client-cio:$ktorVersion")
-    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
-    implementation("io.ktor:ktor-client-resources:$ktorVersion")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
-    implementation("io.ktor:ktor-network:$ktorVersion")
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.cio)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.client.resources)
+    implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.ktor.network)
 
     // simbot
-    val simbotVersion = "4.14.0"
-    implementation("love.forte.simbot:simbot-core:$simbotVersion")
-    compileOnly("love.forte.simbot.common:simbot-common-annotations:$simbotVersion")
-    implementation("love.forte.simbot.component:simbot-component-onebot-v11-core:1.9.0")
-    implementation("love.forte.simbot.component:simbot-component-kook-core:4.3.0")
+    implementation(libs.simbot.core)
+    compileOnly(libs.simbot.common.annotations)
+    implementation(libs.simbot.component.onebot.v11.core)
+    implementation(libs.simbot.component.kook.core)
+    implementation(libs.simbot.component.qq.core)
 
     // kotter
-    val kotterVersion = "1.1.2"
-    implementation("com.varabyte.kotter:kotter:$kotterVersion")
-    testImplementation("com.varabyte.kotterx:kotter-test-support:$kotterVersion")
+    implementation(libs.kotter)
+    testImplementation(libs.kotterx.test.support)
 
     // scripting
     implementation(project(":scripting-data"))
 
     // koin
-    val koinVersion = "4.1.0"
-    implementation(project.dependencies.platform("io.insert-koin:koin-bom:$koinVersion"))
-    implementation("io.insert-koin:koin-core")
-    val koinAnnotationVersion = "2.1.0"
-    implementation(project.dependencies.platform("io.insert-koin:koin-annotations-bom:$koinAnnotationVersion"))
-    implementation("io.insert-koin:koin-annotations")
-    ksp("io.insert-koin:koin-ksp-compiler:$koinAnnotationVersion")
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+    implementation(libs.koin.annotations)
 
     // exposed
-    val exposedVersion = "1.0.0-rc-2"
-    implementation("org.jetbrains.exposed:exposed-core:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-r2dbc:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-dao:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-kotlin-datetime:$exposedVersion")
-    implementation("org.xerial:sqlite-jdbc:3.49.1.0")
-    implementation("org.postgresql:postgresql:42.7.3")
-    implementation("org.postgresql:r2dbc-postgresql:1.1.1.RELEASE")
-    implementation("com.zaxxer:HikariCP:6.3.0")
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.jdbc)
+    implementation(libs.exposed.r2dbc)
+    implementation(libs.exposed.dao)
+    implementation(libs.exposed.kotlin.datetime)
+    implementation(libs.sqlite.jdbc)
+    implementation(libs.postgresql)
+    implementation(libs.r2dbc.postgresql)
+    implementation(libs.hikaricp)
 }
 
 tasks.test {
@@ -95,10 +85,6 @@ tasks.test {
 
 kotlin {
     jvmToolchain(11)
-
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
 }
 
 application {

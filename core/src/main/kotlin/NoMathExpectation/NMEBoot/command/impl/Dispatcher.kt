@@ -1,11 +1,12 @@
 package NoMathExpectation.NMEBoot.command.impl
 
-import NoMathExpectation.NMEBoot.command.impl.command.admin.commandCooldown
 import NoMathExpectation.NMEBoot.command.impl.command.admin.commandPermission
 import NoMathExpectation.NMEBoot.command.impl.command.admin.commandStop
+import NoMathExpectation.NMEBoot.command.impl.command.admin.commandSudo
 import NoMathExpectation.NMEBoot.command.impl.command.commandExport
 import NoMathExpectation.NMEBoot.command.impl.command.commandTransfer
 import NoMathExpectation.NMEBoot.command.impl.command.common.*
+import NoMathExpectation.NMEBoot.command.impl.command.common.moderation.commandCooldown
 import NoMathExpectation.NMEBoot.command.impl.command.custom.bitterBirds
 import NoMathExpectation.NMEBoot.command.impl.command.rd.*
 import NoMathExpectation.NMEBoot.command.impl.source.CommandSource
@@ -22,24 +23,34 @@ private val logger = KotlinLogging.logger { }
 lateinit var commandDispatcher: CommandDispatcher<AnyExecuteContext>
     private set
 
+lateinit var rootCommandNode: SelectionCommandNode<AnyExecuteContext>
+    private set
+
 suspend fun initDispatcher() {
     logger.info { "构建指令树......" }
 
-    commandDispatcher = CommandDispatcher(SelectionCommandNode()) {
+    rootCommandNode = SelectionCommandNode()
+    commandDispatcher = CommandDispatcher(rootCommandNode) {
         onCommandPrefix(commandConfig.get().commandPrefix)
             .consumeCooldown()
             .checkNotOverwork()
             .literals {
+                //admin
+                commandPermission()
                 commandStop()
+                commandSudo(rootCommandNode)
+
+                //common moderation
+                commandCooldown()
+
+                //common
                 commandStatus()
                 commandRepeat()
                 commandLuck()
                 commandRandom()
                 commandWhoAmI()
-                commandPermission()
                 commandTransfer()
                 commandHelp()
-                commandCooldown()
                 commandEat()
                 commandEval()
                 commandMCChat()

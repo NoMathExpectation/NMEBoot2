@@ -1,6 +1,6 @@
 package NoMathExpectation.NMEBoot.command.impl
 
-import NoMathExpectation.NMEBoot.command.impl.command.admin.CooldownConfig
+import NoMathExpectation.NMEBoot.command.impl.command.common.moderation.CooldownConfig
 import NoMathExpectation.NMEBoot.command.impl.source.CommandSource
 import NoMathExpectation.NMEBoot.command.parser.CommandParseException
 import NoMathExpectation.NMEBoot.command.parser.node.InsertableCommandNode

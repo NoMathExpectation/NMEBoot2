@@ -1,14 +1,21 @@
 package NoMathExpectation.NMEBoot.util
 
-import org.koin.core.KoinApplication
-import org.koin.core.context.startKoin
-import org.koin.ksp.generated.defaultModule
+import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.KoinApplication
+import org.koin.core.annotation.Module
+import org.koin.plugin.module.dsl.startKoin
 
-internal lateinit var koin: KoinApplication
+@Module
+@ComponentScan("NoMathExpectation.NMEBoot")
+class NMEBootModule
+
+@KoinApplication(modules = [NMEBootModule::class])
+object NMEBootApp
+
+internal lateinit var koin: org.koin.core.KoinApplication
     private set
 
 internal fun startKoinApplication() {
-    koin = startKoin {
-        defaultModule()
-    }
+    if (::koin.isInitialized) return
+    koin = startKoin<NMEBootApp>()
 }

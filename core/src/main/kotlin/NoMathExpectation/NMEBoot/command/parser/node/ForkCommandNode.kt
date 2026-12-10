@@ -43,6 +43,13 @@ class ForkCommandNode<S>(
         )
     }
 
+    override suspend fun help(context: CommandContext<S>) =
+        transform(context, context.source)
+            .firstOrNull()
+            ?.let {
+                next.help(it)
+            }
+
     override suspend fun completion(context: CommandContext<S>) =
         transform(context, context.source)
             .firstOrNull()

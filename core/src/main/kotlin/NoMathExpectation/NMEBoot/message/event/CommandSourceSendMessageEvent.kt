@@ -3,7 +3,6 @@
 package NoMathExpectation.NMEBoot.message.event
 
 import NoMathExpectation.NMEBoot.command.impl.source.CommandSource
-import love.forte.simbot.annotations.ExperimentalSimbotAPI
 import love.forte.simbot.common.atomic.atomic
 import love.forte.simbot.common.id.IntID.Companion.ID
 import love.forte.simbot.common.time.Timestamp
@@ -25,7 +24,6 @@ data class CommandSourcePreSendEvent<out T>(
 
     override var currentMessage = message
 
-    @OptIn(ExperimentalSimbotAPI::class)
     override val time = Timestamp.now()
 
     companion object {
@@ -40,7 +38,6 @@ data class CommandSourcePostSendEvent<out T>(
 ) : CommandSourceSendMessageEvent<T>, InternalMessagePostSendEvent {
     override val id = currentId.getAndIncrement().ID
 
-    @OptIn(ExperimentalSimbotAPI::class)
     override val time = Timestamp.now()
 
     companion object {
